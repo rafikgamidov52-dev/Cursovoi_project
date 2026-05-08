@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="ДомКлюч.kz — поиск и долгосрочная аренда жилья в Казахстане: Астана, Алматы, Шымкент и другие города." />
+  <title>Cursovoi-2026 — ДомКлюч.kz | аренда жилья в Казахстане</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="#">Дом<span>Ключ</span><span style="font-weight:500;font-size:0.85em;color:var(--muted);">.kz</span></a>
+      <nav aria-label="Основная навигация">
+        <a href="#search">Поиск</a>
+        <a href="#catalog">Объявления</a>
+        <a href="#how">Как это работает</a>
+        <a href="#tips">Советы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="btn btn-primary" href="#catalog">Снять жильё</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Аренда жилья по всему <em>Казахстану</em></h1>
+          <p class="hero-lead">
+            Квартиры и дома в Астане, Алматы, Шымкенте и других городах. Фильтры по району, цене в тенге и сроку договора — без лишних звонков посредникам, если не хотите.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalog">Каталог объявлений</a>
+            <a class="btn btn-ghost" href="#search">Быстрый поиск</a>
+          </div>
+          <div class="stats" aria-label="Показатели сервиса">
+            <div class="stat">
+              <strong>8 400+</strong>
+              <span>объявлений по РК</span>
+            </div>
+            <div class="stat">
+              <strong>24 ч</strong>
+              <span>медиана ответа</span>
+            </div>
+            <div class="stat">
+              <strong>17</strong>
+              <span>городов в базе</span>
+            </div>
+          </div>
+        </div>
+        <div class="search-card" id="search">
+          <h2>Быстрый поиск</h2>
+          <form class="search-fields" action="#" method="get" onsubmit="location.hash='catalog'; return false;">
+            <div class="field field-full">
+              <label for="city">Город или район</label>
+              <input id="city" name="q" type="text" placeholder="Например, Алматы, Медеуский р-н" autocomplete="address-level2" />
+            </div>
+            <div class="field">
+              <label for="rooms">Комнат</label>
+              <select id="rooms" name="rooms">
+                <option value="">Любое</option>
+                <option>Студия</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="budget">Бюджет / мес.</label>
+              <select id="budget" name="budget">
+                <option value="">Любой</option>
+                <option>до 200 000 ₸</option>
+                <option>200–350 000 ₸</option>
+                <option>350–550 000 ₸</option>
+                <option>550 000+ ₸</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="term">Срок аренды</label>
+              <select id="term" name="term">
+                <option>от 3 месяцев</option>
+                <option>от 6 месяцев</option>
+                <option>от 11 месяцев</option>
+                <option>долгосрочно (1 год+)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary search-submit">Найти жильё</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <h2 class="section-title">Как это работает</h2>
+        <p class="section-sub">Три шага от фильтров до просмотра — ориентир для арендатора, который впервые ищет жильё в Казахстане.</p>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">1</div>
+            <h3>Задайте город и бюджет</h3>
+            <p>Выберите населённый пункт, район и вилку в тенге. Можно сразу отсечь варианты без мебели или только от собственника.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">2</div>
+            <h3>Сравните карточки</h3>
+            <p>Смотрите площадь, этаж, коммунальные платежи и условия залога. Сохраняйте понравившиеся объявления в избранное.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">3</div>
+            <h3>Договор и заселение</h3>
+            <p>Договор найма жилого помещения заключают в простой письменной форме; проверьте паспорт собственника и выписку из ГБД РНН.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Популярные города</h2>
+        <p class="section-sub">Перейдите к каталогу и уточните район или ориентиры рядом с домом.</p>
+        <div class="cities">
+          <a class="city-pill" href="#catalog">Астана</a>
+          <a class="city-pill" href="#catalog">Алматы</a>
+          <a class="city-pill" href="#catalog">Шымкент</a>
+          <a class="city-pill" href="#catalog">Караганда</a>
+          <a class="city-pill" href="#catalog">Актобе</a>
+          <a class="city-pill" href="#catalog">Павлодар</a>
+          <a class="city-pill" href="#catalog">Атырау</a>
+          <a class="city-pill" href="#catalog">Все объявления →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="container page-hero" style="padding-bottom:0;">
+        <h2 class="section-title" style="margin-bottom:0.35rem;">Каталог аренды</h2>
+        <p>Жилая недвижимость в крупных городах Казахстана. Цены ориентировочные, в тенге за календарный месяц. Демо-макет: фильтры не подключены к базе данных.</p>
+      </div>
+      <div class="container catalog-layout" style="padding-top:1.25rem;">
+        <aside class="filters" aria-label="Фильтры поиска">
+          <h2>Фильтры</h2>
+          <div class="field">
+            <label for="f-city">Город</label>
+            <select id="f-city">
+              <option>Все города</option>
+              <option>Астана</option>
+              <option>Алматы</option>
+              <option>Шымкент</option>
+              <option>Караганда</option>
+              <option>Актобе</option>
+              <option>Павлодар</option>
+              <option>Костанай</option>
+              <option>Усть-Каменогорск</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-rooms">Комнат</label>
+            <select id="f-rooms">
+              <option>Любое</option>
+              <option>Студия</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3 и более</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-price">Цена до, ₸/мес.</label>
+            <select id="f-price">
+              <option>Без ограничения</option>
+              <option>250 000</option>
+              <option>400 000</option>
+              <option>600 000</option>
+              <option>800 000</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-owner">Тип сдачи</label>
+            <select id="f-owner">
+              <option>Все</option>
+              <option>От собственника</option>
+              <option>Агентство</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%;margin-top:0.5rem;">Применить</button>
+        </aside>
+
+        <div>
+          <h3 class="section-title" style="font-size:1.25rem;margin-bottom:1rem;">Найдено: 11 вариантов</h3>
+          <div class="listings-wide">
+            <article class="card">
+              <div class="card-img" role="img" aria-label="Иллюстрация интерьера">
+                <span class="card-badge">Новое</span>
+              </div>
+              <div class="card-body">
+                <div class="card-price">420 000 <small>₸/мес.</small></div>
+                <h3 class="card-title">Двухкомнатная у Ботанического</h3>
+                <p class="card-meta">56 м² · 7/9 этаж · Алматы, Медеуский р-н · от 11 мес.</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img" role="img" aria-label="Иллюстрация интерьера"></div>
+              <div class="card-body">
+                <div class="card-price">310 000 <small>₸/мес.</small></div>
+                <h3 class="card-title">Студия в Highvill</h3>
+                <p class="card-meta">32 м² · 14 этаж · Астана, Есильский р-н · долгосрок</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img" role="img" aria-label="Иллюстрация интерьера"></div>
+              <div class="card-body">
+                <div class="card-price">185 000 <small>₸/мес.</small></div>
+                <h3 class="card-title">Однушка у ТРЦ</h3>
+                <p class="card-meta">38 м² · 3 этаж · Шымкент, Енбекшинский р-н · от 6 мес.</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img" role="img" aria-label="Иллюстрация интерьера">
+                <span class="card-badge">Собственник</span>
+              </div>
+              <div class="card-body">
+                <div class="card-price">380 000 <small>₸/мес.</small></div>
+                <h3 class="card-title">2-комн., Нурлы Тау</h3>
+                <p class="card-meta">61 м² · 9/12 этаж · Астана, Алматинский р-н · залог 380 000 ₸</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img" role="img" aria-label="Иллюстрация интерьера"></div>
+              <div class="card-body">
+                <div class="card-price">520 000 <small>₸/мес.</small></div>
+                <h3 class="card-title">3-комн., Самал-2</h3>
+                <p class="card-meta">82 м² · 4 этаж · Алматы, Бостандыкский р-н · долгосрок</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img" role="img" aria-label="Иллюстрация интерьера"></div>
+              <div class="card-body">
+                <div class="card-price">240 000 <small>₸/мес.</small></div>
+                <h3 class="card-title">1-комн., мкр. Самал</h3>
+                <p class="card-meta">40 м² · 2 этаж · Шымкент · от 6 месяцев</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img" role="img" aria-label="Иллюстрация интерьера">
+                <span class="card-badge">Новое</span>
+              </div>
+              <div class="card-body">
+                <div class="card-price">290 000 <small>₸/мес.</small></div>
+                <h3 class="card-title">Студия, ЖК Nomad</h3>
+                <p class="card-meta">29 м² · 11 этаж · Астана, Есильский р-н</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img" role="img" aria-label="Иллюстрация интерьера"></div>
+              <div class="card-body">
+                <div class="card-price">175 000 <small>₸/мес.</small></div>
+                <h3 class="card-title">1-комн., Гульдер</h3>
+                <p class="card-meta">36 м² · 5 этаж · Караганда, Казыбек би</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img" role="img" aria-label="Иллюстрация интерьера"></div>
+              <div class="card-body">
+                <div class="card-price">450 000 <small>₸/мес.</small></div>
+                <h3 class="card-title">2-комн., Абая — Жандосова</h3>
+                <p class="card-meta">58 м² · 6 этаж · Алматы, Алмалинский р-н · КУ отдельно</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img" role="img" aria-label="Иллюстрация интерьера"></div>
+              <div class="card-body">
+                <div class="card-price">330 000 <small>₸/мес.</small></div>
+                <h3 class="card-title">2-комн., жилмассив Акжайык</h3>
+                <p class="card-meta">54 м² · 3 этаж · Актобе</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img" role="img" aria-label="Иллюстрация интерьера"></div>
+              <div class="card-body">
+                <div class="card-price">265 000 <small>₸/мес.</small></div>
+                <h3 class="card-title">1-комн., Левый берег</h3>
+                <p class="card-meta">42 м² · 8 этаж · Павлодар</p>
+              </div>
+            </article>
+          </div>
+
+          <nav class="pagination" aria-label="Страницы каталога">
+            <span class="current" aria-current="page">1</span>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">Далее</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section id="tips">
+      <div class="container">
+        <h2 class="section-title">Советы арендаторам в РК</h2>
+        <p class="section-sub">Кратко о том, на что смотреть при съёме квартиры в Казахстане — без юридических гарантий, только практика.</p>
+        <div class="tips-grid">
+          <div class="tip">
+            <h3>Залог и предоплата</h3>
+            <p>Часто просят залог в размере месячной аренды и оплату «вперёд» за текущий месяц. Зафиксируйте сумму и срок возврата в договоре.</p>
+          </div>
+          <div class="tip">
+            <h3>Коммуналка и интернет</h3>
+            <p>Уточните, входят ли КУ в платёж, как передаются показания счётчиков и кто оформляет интернет — собственник или вы.</p>
+          </div>
+          <div class="tip">
+            <h3>Регистрация и дети</h3>
+            <p>Если нужна временная регистрация по месту пребывания, заранее обсудите это с наймодателем — не все идут на это.</p>
+          </div>
+          <div class="tip">
+            <h3>Акт приёма-передачи</h3>
+            <p>Составьте акт с фото мебели и техники, чтобы при выезде не спорить о состоянии квартиры.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">Частые вопросы</h2>
+        <p class="section-sub">Ответы в общих чертах — всегда перепроверяйте условия в договоре найма.</p>
+        <div class="faq">
+          <div class="faq-item">
+            <h3>Нужно ли нотариально заверять договор?</h3>
+            <p>Для обычной аренды квартиры между физлицами нотариус не обязателен, если иное не оговорено сторонами. Важно, чтобы договор был подписан и содержал предмет, срок, плату и ответственность.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Можно ли платить безналом?</h3>
+            <p>Да, если собственник согласен — часто используют перевод на карту KZT с указанием назначения платежа. Сохраняйте чеки или выписки.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Что такое залог при аренде?</h3>
+            <p>Это страховая сумма на случай порчи имущества или неуплаты. Условия возврата при выезде должны быть прописаны в договоре.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Работаете ли вы по всему Казахстану?</h3>
+            <p>В демо-версии показаны крупные города. В реальном сервисе список локаций расширяется по мере появления объявлений.</p>
+          </div>
+        </div>
+        <p class="kz-note">ДомКлюч.kz — учебный макет: информация ознакомительная, контакты в объявлениях вымышлены. Для поиска жилья используйте проверенные площадки РК.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 ДомКлюч.kz — демонстрационный проект об аренде жилья в Казахстане.</span>
+      <span><a href="#">RafikCursovoi</a></span>
+    </div>
+  </footer>
+</body>
+</html>

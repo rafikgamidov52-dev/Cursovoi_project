@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <div class="container auth-wrap">
+    <form class="filters" method="post">
+      <h2>{{ t('create_title') }}</h2>
+      <div class="field"><label>Заголовок</label><input name="title" required /></div>
+      <div class="field"><label>{{ t('filter_city') }}</label><input name="city" required /></div>
+      <div class="field"><label>Цена</label><input name="price" type="number" required /></div>
+      <div class="field"><label>{{ t('filter_rooms') }}</label><input name="rooms" required /></div>
+      <div class="field"><label>{{ t('area') }}</label><input name="area" type="number" required /></div>
+      <div class="field"><label>{{ t('floor') }}</label><input name="floor" required /></div>
+      <div class="field"><label>{{ t('term') }}</label><input name="term" required /></div>
+      <div class="field"><label>{{ t('desc') }}</label><textarea name="description" rows="4" required></textarea></div>
+      <div class="field"><label>{{ t('image_url') }}</label><input name="image_url" required /></div>
+      <div class="field"><label>{{ t('owner_name') }}</label><input name="owner_name" required /></div>
+      <div class="field"><label>{{ t('owner_phone') }}</label><input name="owner_phone" required /></div>
+      <div class="field"><label>{{ t('owner_email') }}</label><input name="owner_email" type="email" required /></div>
+      <button class="btn btn-primary" type="submit">{{ t('submit') }}</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

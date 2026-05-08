@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <div class="container details-grid">
+    <article class="card">
+      <img class="listing-image" src="{{ gallery[0] }}" alt="{{ listing['title'] }}" />
+      {% if gallery|length > 1 %}
+      <div class="gallery-grid">
+        {% for image in gallery %}
+          <img class="gallery-thumb" src="{{ image }}" alt="{{ listing['title'] }} {{ loop.index }}" />
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="card-body">
+        <h1 class="section-title">{{ listing['title'] }}</h1>
+        <div class="card-price">{{ listing['price'] }} <small>₸/мес.</small></div>
+        <p class="card-meta">{{ listing['city'] }} | {{ listing['term'] }}</p>
+        <p>{{ listing['description'] }}</p>
+
+        <h3 class="mt-20">{{ t('details_title') }}</h3>
+        <ul class="details-list">
+          <li>{{ t('filter_city') }}: {{ listing['city'] }}</li>
+          <li>{{ t('filter_rooms') }}: {{ listing['rooms'] }}</li>
+          <li>{{ t('area') }}: {{ listing['area'] }}</li>
+          <li>{{ t('floor') }}: {{ listing['floor'] }}</li>
+          <li>{{ t('term') }}: {{ listing['term'] }}</li>
+        </ul>
+      </div>
+    </article>
+
+    <aside class="filters">
+      <h2>{{ t('owner_title') }}</h2>
+      <p><strong>{{ t('owner_name') }}:</strong> {{ listing['owner_name'] }}</p>
+      <p><strong>{{ t('owner_phone') }}:</strong> {{ listing['owner_phone'] }}</p>
+      <p><strong>{{ t('owner_email') }}:</strong> {{ listing['owner_email'] }}</p>
+      <form method="post" class="contact-form">
+        <div class="field">
+          <label>{{ t('owner_name') }}</label>
+          <input name="sender_name" required />
+        </div>
+        <div class="field">
+          <label>{{ t('email') }}</label>
+          <input name="sender_email" type="email" required />
+        </div>
+        <div class="field">
+          <label>{{ t('message_label') }}</label>
+          <textarea name="message_text" rows="4" required></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">{{ t('send_btn') }}</button>
+      </form>
+    </aside>
+  </div>
+</section>
+{% endblock %}

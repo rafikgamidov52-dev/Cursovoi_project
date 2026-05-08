@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <div class="container">
+    <h1 class="section-title">{{ t('admin_title') }}</h1>
+
+    <h3 class="mt-20">{{ t('admin_users') }}</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Email</th><th>Admin</th></tr>
+        </thead>
+        <tbody>
+          {% for user in users %}
+            <tr>
+              <td>{{ user['id'] }}</td>
+              <td>{{ user['email'] }}</td>
+              <td>{{ 'Yes' if user['is_admin'] else 'No' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="mt-20">{{ t('admin_messages') }}</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Объявление</th><th>Отправитель</th><th>Email</th><th>Сообщение</th><th>Дата</th></tr>
+        </thead>
+        <tbody>
+          {% for msg in messages %}
+            <tr>
+              <td>{{ msg['id'] }}</td>
+              <td>{{ msg['listing_title'] }}</td>
+              <td>{{ msg['sender_name'] }}</td>
+              <td>{{ msg['sender_email'] }}</td>
+              <td>{{ msg['message_text'] }}</td>
+              <td>{{ msg['created_at'] }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="6">Сообщений пока нет</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

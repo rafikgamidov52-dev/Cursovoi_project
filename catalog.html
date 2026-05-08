@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>{{ t('catalog_title') }}</h1>
+  </div>
+</section>
+
+<section>
+  <div class="container catalog-layout">
+    <aside class="filters">
+      <h2>{{ t('filters_title') }}</h2>
+      <form method="get" action="{{ url_for('catalog') }}">
+        <div class="field">
+          <label>{{ t('filter_city') }}</label>
+          <select name="city">
+            <option value="">--</option>
+            {% for city in cities %}
+              <option value="{{ city }}" {% if request.args.get('city') == city %}selected{% endif %}>{{ city }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label>{{ t('filter_rooms') }}</label>
+          <select name="rooms">
+            <option value="">--</option>
+            <option value="Студия" {% if request.args.get('rooms') == 'Студия' %}selected{% endif %}>Студия</option>
+            <option value="1" {% if request.args.get('rooms') == '1' %}selected{% endif %}>1</option>
+            <option value="2" {% if request.args.get('rooms') == '2' %}selected{% endif %}>2</option>
+            <option value="3" {% if request.args.get('rooms') == '3' %}selected{% endif %}>3</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>{{ t('filter_max_price') }}</label>
+          <input name="max_price" type="number" value="{{ request.args.get('max_price', '') }}" />
+        </div>
+        <button class="btn btn-primary" type="submit">{{ t('filter_apply') }}</button>
+      </form>
+    </aside>
+    <div class="listings-wide">
+      {% for listing in listings %}
+      <article class="card">
+        <img class="listing-image" src="{{ listing['image_url'] }}" alt="{{ listing['title'] }}" />
+        <div class="card-body">
+          <div class="card-price">{{ listing['price'] }} <small>₸/мес.</small></div>
+          <h3 class="card-title">{{ listing['title'] }}</h3>
+          <p class="card-meta">{{ listing['city'] }} | {{ listing['rooms'] }} | {{ listing['area'] }} м² | {{ listing['term'] }}</p>
+          <a class="btn btn-primary mt-12" href="{{ url_for('listing_detail', listing_id=listing['id']) }}">{{ t('details_btn') }}</a>
+        </div>
+      </article>
+      {% else %}
+      <p>{{ t('catalog_empty') }}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
